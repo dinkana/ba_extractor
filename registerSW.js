@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/ba_extractor/sw.js', { scope: '/ba_extractor/' })})}
