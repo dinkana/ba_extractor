@@ -2,6 +2,8 @@
 
 [RU](#ru-экстрактор-требований) | [EN](#en-requirement-extractor)
 
+[https://dinkana.github.io/ba_extractor/](https://dinkana.github.io/ba_extractor/)
+
 ---
 
 ## RU: Экстрактор требований
@@ -17,15 +19,6 @@
 - Экспорт в PDF и JSON
 - Хранение проектов в браузере
 
-### Запуск локально
-
-```bash
-npm install
-npm run dev
-npm run build
-npm run deploy
-```
-
 ---
 
 ## EN: Requirement Extractor
@@ -40,12 +33,3 @@ Application for business analysts that helps structure requirements and create t
 - Offline mode (PWA)
 - Export to PDF and JSON
 - Project storage in browser
-
-### Local Setup
-
-```bash
-npm install
-npm run dev
-npm run build
-npm run deploy
-```

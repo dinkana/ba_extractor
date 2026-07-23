@@ -60,7 +60,7 @@
       </label>
     </div>
 
-    <button v-if="showInstallBtn" @click="installApp" class="w-full py-3 rounded-xl bg-accent-green text-text-dark font-bold active:opacity-80 transition-opacity">
+    <button v-if="showInstallBtn" @click="installApp" class="w-full py-3 rounded-xl bg-accent-purple text-text-dark font-bold active:opacity-80 transition-opacity">
       {{ t('Добавить на главный экран') }}
     </button>
     
