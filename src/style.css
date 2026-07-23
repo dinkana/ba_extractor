@@ -12,16 +12,15 @@ body {
 
 @layer components {
   .glass-card {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(30, 58, 76, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 16px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
-
   .glass-input {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.3);
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 12px;
     color: #FFFFFF;
@@ -29,24 +28,20 @@ body {
     width: 100%;
     outline: none;
     transition: border-color 0.2s;
-    font-size: 16px; /* Предотвращает авто-зум на iOS */
+    font-size: 16px;
     min-height: 48px;
   }
-
   .glass-input::placeholder {
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.6);
   }
-
   .glass-input:focus {
     border-color: #5BC0BE;
   }
-
   textarea.glass-input {
-    min-height: 200px; /* Увеличено для удобства диктовки и ввода на мобильных */
+    min-height: 200px;
     line-height: 1.6;
     resize: none;
   }
-
   .btn-action {
     width: 48px;
     height: 48px;
@@ -57,7 +52,6 @@ body {
     color: #FFFFFF;
     transition: opacity 0.2s;
   }
-
   .btn-action:active {
     opacity: 0.8;
   }
