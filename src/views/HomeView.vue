@@ -1,32 +1,5 @@
 <template>
   <div class="p-4 max-w-[680px] mx-auto space-y-6 pb-24">
-    <button v-if="showInstallBtn" @click="installApp" class="w-full py-3 rounded-xl bg-accent-green text-text-dark font-bold active:opacity-80 transition-opacity">
-      {{ t('Добавить на главный экран') }}
-    </button>
-    
-    <div v-if="isIOS && !isStandalone" class="glass-card p-4">
-      <button @click="showIOSInstructions = !showIOSInstructions" class="w-full text-left font-bold text-text-primary flex justify-between items-center">
-        <span>{{ t('Как добавить на экран «Домой»') }}</span>
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform" :class="{ 'rotate-180': showIOSInstructions }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
-      <div v-if="showIOSInstructions" class="mt-4 space-y-3 text-sm text-text-secondary">
-        <div class="flex items-start gap-3">
-          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-text-primary font-bold text-xs">1</span>
-          <p>{{ t('Нажмите кнопку «Поделиться» в Safari') }} <span class="text-text-primary">⎋</span></p>
-        </div>
-        <div class="flex items-start gap-3">
-          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-text-primary font-bold text-xs">2</span>
-          <p>{{ t('Выберите «На экран «Домой»') }}</p>
-        </div>
-        <div class="flex items-start gap-3">
-          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-text-primary font-bold text-xs">3</span>
-          <p>{{ t('Нажмите «Добавить» в правом верхнем углу') }}</p>
-        </div>
-      </div>
-    </div>
-
     <div class="space-y-3">
       <div v-for="project in store.projects" :key="project.id"
            class="glass-card p-4 flex justify-between items-center gap-3">
@@ -85,6 +58,33 @@
         {{ t('Импортировать из JSON') }}
         <input type="file" accept=".json" @change="handleImport" class="hidden" />
       </label>
+    </div>
+
+    <button v-if="showInstallBtn" @click="installApp" class="w-full py-3 rounded-xl bg-accent-green text-text-dark font-bold active:opacity-80 transition-opacity">
+      {{ t('Добавить на главный экран') }}
+    </button>
+    
+    <div v-if="isIOS && !isStandalone" class="glass-card p-4">
+      <button @click="showIOSInstructions = !showIOSInstructions" class="w-full text-left font-bold text-text-primary flex justify-between items-center">
+        <span>{{ t('Как добавить на экран «Домой»') }}</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform" :class="{ 'rotate-180': showIOSInstructions }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      <div v-if="showIOSInstructions" class="mt-4 space-y-3 text-sm text-text-secondary">
+        <div class="flex items-start gap-3">
+          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-text-primary font-bold text-xs">1</span>
+          <p>{{ t('Нажмите кнопку «Поделиться» в Safari') }} <span class="text-text-primary">⎋</span></p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-text-primary font-bold text-xs">2</span>
+          <p>{{ t('Выберите «На экран «Домой»') }}</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="flex-shrink-0 w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-text-primary font-bold text-xs">3</span>
+          <p>{{ t('Нажмите «Добавить» в правом верхнем углу') }}</p>
+        </div>
+      </div>
     </div>
   </div>
 </template>
