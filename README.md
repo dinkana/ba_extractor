@@ -1,5 +1,3 @@
-`README.md`
-```markdown
 # BA Extractor / Экстрактор требований
 
 [RU](#ru-экстрактор-требований) | [EN](#en-requirement-extractor)
@@ -50,5 +48,4 @@ npm install
 npm run dev
 npm run build
 npm run deploy
-```
 ```
