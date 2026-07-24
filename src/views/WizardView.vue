@@ -159,7 +159,9 @@ function finishWizard() {
 function toggleDictation() {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRecognition) {
-    alert(t('Голосовой ввод не поддерживается. Используйте системную клавиатуру.'));
+    alert(lang.value === 'en' 
+      ? 'Voice input is not supported in this browser. Use the system keyboard dictation.' 
+      : 'Голосовой ввод не поддерживается этим браузером. Используйте диктовку системной клавиатуры.');
     return;
   }
 
@@ -185,10 +187,12 @@ function toggleDictation() {
 
     recognition.value.onerror = (event) => {
       isListening.value = false;
-      if (event.error === 'not-allowed') {
-        alert(lang.value === 'en' ? 'Microphone access denied. Please allow access in browser settings.' : 'Доступ к микрофону запрещен. Разрешите доступ в настройках браузера.');
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+        alert(lang.value === 'en'
+          ? 'Microphone access denied or voice input is blocked by the system. Use the system keyboard dictation.'
+          : 'Доступ к микрофону запрещен или голосовой ввод заблокирован системой. Используйте диктовку системной клавиатуры.');
       } else if (event.error !== 'no-speech' && event.error !== 'aborted') {
-        alert((lang.value === 'en' ? 'Speech recognition error: ' : 'Ошибка распознавания речи: ') + event.error);
+        alert((lang.value === 'en' ? 'Speech recognition error: ' : 'Ошибка распознавания: ') + event.error);
       }
     };
 
